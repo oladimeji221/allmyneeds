@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: derived from the original #127bbb */
+  --color-brand-50: #eef7fc;
+  --color-brand-100: #d6ecf8;
+  --color-brand-200: #afd8f1;
+  --color-brand-300: #7bbde6;
+  --color-brand-400: #3f9dd6;
+  --color-brand-500: #127bbb;
+  --color-brand-600: #0f6aa3;
+  --color-brand-700: #0d5584;
+  --color-brand-800: #0f476c;
+  --color-brand-900: #0b2f49;
+
+  /* Neutrals with a cool tint */
+  --color-ink: #0b1b2b;
+  --color-ink-soft: #46576a;
+  --color-muted: #7a8899;
+  --color-line: #e4e9f0;
+  --color-canvas: #f6f8fb;
+
+  --color-mint-50: #ecfbf4;
+  --color-mint-500: #12a46b;
+  --color-mint-600: #0c8656;
+  --color-sun-400: #f5b52e;
+
+  --shadow-card: 0 1px 2px rgb(11 27 43 / 0.04), 0 4px 16px -4px rgb(11 27 43 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 27 43 / 0.04), 0 16px 40px -12px rgb(11 27 43 / 0.18);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  ::selection { background: var(--color-brand-100); }
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply min-w-0 rounded-2xl border border-line bg-white shadow-card; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink
+      placeholder:text-muted transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium
+      text-ink-soft transition hover:border-brand-300 hover:text-brand-700;
+  }
+  .chip-active { @apply border-brand-500 bg-brand-50 text-brand-700; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-600; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity .12s ease, transform .12s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; transform: translateY(4px); }
+
+/* Landing page motion. Everything here is decorative and switched off for reduced-motion users. */
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-y 8s ease-in-out infinite; animation-delay: -3s; }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-float-slow, .animate-marquee { animation: none; }
+}
